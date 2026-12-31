@@ -1,0 +1,130 @@
+{
+  "note": "Known-answer questions for Gazette. Scores are valid only after a real agent run.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Which file defines the Claim SQLAlchemy model?",
+      "must_include": ["app/models.py"]
+    },
+    {
+      "id": "q02",
+      "question": "What is the graph node id of the FastAPI handler for GET /claims?",
+      "must_include": ["app/main.py::claims"]
+    },
+    {
+      "id": "q03",
+      "question": "Which function parses the as_of query parameter for claim reads?",
+      "must_include": ["parse_as_of_param"]
+    },
+    {
+      "id": "q04",
+      "question": "Which file creates the SQLAlchemy engine for Gazette?",
+      "must_include": ["app/db.py"]
+    },
+    {
+      "id": "q05",
+      "question": "Name the table used by the Article model.",
+      "must_include": ["articles"]
+    },
+    {
+      "id": "q06",
+      "question": "Which module contains list_claims?",
+      "must_include": ["app/api_read.py"]
+    },
+    {
+      "id": "q07",
+      "question": "What does app/collectors/common.py share across collectors?",
+      "must_include": ["article"]
+    },
+    {
+      "id": "q08",
+      "question": "Which class is the declarative base for Gazette models?",
+      "must_include": ["Base"]
+    },
+    {
+      "id": "q09",
+      "question": "Which node handles POST /ask?",
+      "must_include": ["app/main.py::ask"]
+    },
+    {
+      "id": "q10",
+      "question": "Which file defines PlayerAlias?",
+      "must_include": ["app/models.py"]
+    },
+    {
+      "id": "q11",
+      "question": "If I change app/models.py, name one file that directly depends on it.",
+      "must_include": ["distance"]
+    },
+    {
+      "id": "q12",
+      "question": "Does anything in the graph depend on app/collectors/common.py? Answer from dependents, not guesses.",
+      "must_include": ["depend"]
+    },
+    {
+      "id": "q13",
+      "question": "Which folder contains the RSS and Guardian collectors?",
+      "must_include": ["app/collectors"]
+    },
+    {
+      "id": "q14",
+      "question": "What is the source path for app/main.py::player_page?",
+      "must_include": ["app/main.py"]
+    },
+    {
+      "id": "q15",
+      "question": "Which function rebuilds the reliability leaderboard response?",
+      "must_include": ["leaderboard"]
+    },
+    {
+      "id": "q16",
+      "question": "Where is SessionLocal defined?",
+      "must_include": ["app/db.py"]
+    },
+    {
+      "id": "q17",
+      "question": "Which model stores transfer windows?",
+      "must_include": ["TransferWindow"]
+    },
+    {
+      "id": "q18",
+      "question": "Read app/models.py::Article and say which column makes collection idempotent with url.",
+      "must_include": ["content_hash"]
+    },
+    {
+      "id": "q19",
+      "question": "Which Gazette file is the FastAPI app entry point?",
+      "must_include": ["app/main.py"]
+    },
+    {
+      "id": "q20",
+      "question": "What recent self time does app/main.py::claims have? If there are no traces, say the evidence is missing.",
+      "must_include": ["claim"]
+    },
+    {
+      "id": "q21",
+      "question": "Which file contains uncertainty_band?",
+      "must_include": ["app/api_read.py"]
+    },
+    {
+      "id": "q22",
+      "question": "Is app/config.py a dependent of app/models.py? Use get_dependents.",
+      "must_include": ["app/models.py"]
+    },
+    {
+      "id": "q23",
+      "question": "Which class stores a source reliability row?",
+      "must_include": ["SourceReliability"]
+    },
+    {
+      "id": "q24",
+      "question": "Find the node for resolve_as_of.",
+      "must_include": ["resolve_as_of"]
+    },
+    {
+      "id": "q25",
+      "question": "What graph node should light up for the claims handler in main.py?",
+      "must_include": ["app/main.py::claims"]
+    }
+  ]
+}

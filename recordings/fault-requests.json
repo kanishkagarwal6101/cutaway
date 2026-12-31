@@ -1,0 +1,14 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/claims"
+    }
+  ],
+  "indexRequests": [
+    {
+      "method": "GET",
+      "path": "/claims?as_of=2026-07-01"
+    }
+  ]
+}

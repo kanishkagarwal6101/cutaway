@@ -1,0 +1,227 @@
+{
+  "ran": true,
+  "faults": [
+    {
+      "fault": "missing_index",
+      "before": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 136.95,
+            "claimCount": 1376,
+            "path": "/claims"
+          },
+          {
+            "status": 200,
+            "durationMs": 82.16,
+            "claimCount": 1376,
+            "path": "/claims"
+          },
+          {
+            "status": 200,
+            "durationMs": 77.49,
+            "claimCount": 1376,
+            "path": "/claims"
+          }
+        ],
+        "medianMs": 82.16,
+        "maxMs": 136.95,
+        "claimCount": 1376
+      },
+      "beforeMeasure": {
+        "queries": 3,
+        "rows": 1376,
+        "durationMs": 106.54
+      },
+      "beforeSql": {
+        "durationMs": 45.301,
+        "rows": 1376,
+        "usedPublishedAtIndex": false,
+        "seqScanOnClaims": true,
+        "plan": "ops=3)\n        Sort Key: c.published_at DESC, c.id DESC\n        Sort Method: quicksort  Memory: 102kB\n        Worker 0:  Sort Method: quicksort  Memory: 25kB\n        Worker 1:  Sort Method: quicksort  Memory: 25kB\n        ->  Hash Join  (cost=209.20..33101.28 rows=549 width=12) (actual time=16.334..24.928 rows=459 loops=3)\n              Hash Cond: (a.source_id = s.id)\n              ->  Hash Join  (cost=208.11..33097.23 rows=549 width=16) (actual time=16.291..24.843 rows=459 loops=3)\n                    Hash Cond: (c.article_id = a.id)\n                    ->  Parallel Seq Scan on claims c  (cost=0.00..32887.67 rows=549 width=16) (actual time=16.214..24.710 rows=459 loops=3)\n                          Filter: ((extraction_version = 'extract-v2'::text) AND (published_at <= now()))\n                          Rows Removed by Filter: 166795\n                    ->  Hash  (cost=199.16..199.16 rows=716 width=8) (actual time=0.226..0.226 rows=716 loops=1)\n                          Buckets: 1024  Batches: 1  Memory Usage: 36kB\n                          ->  Seq Scan on articles a  (cost=0.00..199.16 rows=716 width=8) (actual time=0.002..0.166 rows=716 loops=1)\n              ->  Hash  (cost=1.04..1.04 rows=4 width=4) (actual time=0.009..0.009 rows=4 loops=3)\n                    Buckets: 1024  Batches: 1  Memory Usage: 9kB\n                    ->  Seq Scan on sources s  (cost=0.00..1.04 rows=4 width=4) (actual time=0.005..0.005 rows=4 loops=3)\nPlanning Time: 0.165 ms\nExecution Time: 27.663 ms"
+      },
+      "requestPath": "/claims",
+      "proposal": {
+        "patchId": "006b485c9dd04c08b29aeff39d025101",
+        "paths": [
+          "app/models.py"
+        ]
+      },
+      "tests": {
+        "ok": true,
+        "timedOut": false,
+        "returncode": 0,
+        "stdout": "................s....sss................................s..s..s....ss... [ 64%]\n.s......s.......s..ssss................                                  [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n95 passed, 16 skipped, 1 warning in 1.25s\n",
+        "stderr": ""
+      },
+      "approval": {
+        "status": "approved",
+        "worktree": "/Volumes/BatArchive/personal code/cutaway/.local/worktrees/7581b264d410",
+        "appliedToWorkingCopy": false
+      },
+      "afterRuns": [
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 93.56,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 93.56,
+          "maxMs": 93.56,
+          "claimCount": 1376
+        },
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 58.87,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 58.87,
+          "maxMs": 58.87,
+          "claimCount": 1376
+        },
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 61.41,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 61.41,
+          "maxMs": 61.41,
+          "claimCount": 1376
+        }
+      ],
+      "afterMeasure": {
+        "queries": 3,
+        "rows": 1376,
+        "durationMs": 81.409
+      },
+      "afterSql": {
+        "durationMs": 8.102,
+        "rows": 1376,
+        "usedPublishedAtIndex": true,
+        "seqScanOnClaims": false,
+        "plan": "Sort  (cost=636.28..639.52 rows=1296 width=12) (actual time=3.047..3.119 rows=1376 loops=1)\n  Sort Key: c.published_at DESC, c.id DESC\n  Sort Method: quicksort  Memory: 102kB\n  ->  Hash Join  (cost=209.62..569.28 rows=1296 width=12) (actual time=0.350..2.728 rows=1376 loops=1)\n        Hash Cond: (a.source_id = s.id)\n        ->  Hash Join  (cost=208.53..561.18 rows=1296 width=16) (actual time=0.342..2.496 rows=1376 loops=1)\n              Hash Cond: (c.article_id = a.id)\n              ->  Index Scan Backward using ix_claims_published_at on claims c  (cost=0.42..349.65 rows=1296 width=16) (actual time=0.015..1.856 rows=1376 loops=1)\n                    Index Cond: (published_at <= now())\n                    Filter: (extraction_version = 'extract-v2'::text)\n                    Rows Removed by Filter: 3104\n              ->  Hash  (cost=199.16..199.16 rows=716 width=8) (actual time=0.323..0.324 rows=716 loops=1)\n                    Buckets: 1024  Batches: 1  Memory Usage: 36kB\n                    ->  Seq Scan on articles a  (cost=0.00..199.16 rows=716 width=8) (actual time=0.002..0.206 rows=716 loops=1)\n        ->  Hash  (cost=1.04..1.04 rows=4 width=4) (actual time=0.006..0.006 rows=4 loops=1)\n              Buckets: 1024  Batches: 1  Memory Usage: 9kB\n              ->  Seq Scan on sources s  (cost=0.00..1.04 rows=4 width=4) (actual time=0.003..0.004 rows=4 loops=1)\nPlanning Time: 0.260 ms\nExecution Time: 3.251 ms"
+      },
+      "gazetteWorkingCopyUnchanged": {
+        "indexStillDeclared": true,
+        "nplus1Absent": true,
+        "liveIndexPresent": true
+      }
+    },
+    {
+      "fault": "nplus1",
+      "before": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 345.09,
+            "claimCount": 1376,
+            "path": "/claims"
+          },
+          {
+            "status": 200,
+            "durationMs": 290.71,
+            "claimCount": 1376,
+            "path": "/claims"
+          },
+          {
+            "status": 200,
+            "durationMs": 293.58,
+            "claimCount": 1376,
+            "path": "/claims"
+          }
+        ],
+        "medianMs": 293.58,
+        "maxMs": 345.09,
+        "claimCount": 1376
+      },
+      "beforeMeasure": {
+        "queries": 1379,
+        "rows": 1376,
+        "durationMs": 344.476
+      },
+      "beforeSql": null,
+      "requestPath": "/claims",
+      "proposal": {
+        "patchId": "cb7db267f3f345e7a4e8a832ded331dc",
+        "paths": [
+          "app/api_read.py"
+        ]
+      },
+      "tests": {
+        "ok": true,
+        "timedOut": false,
+        "returncode": 0,
+        "stdout": "................s....sss................................s..s..s....ss... [ 64%]\n.s......s.......s..ssss................                                  [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n95 passed, 16 skipped, 1 warning in 1.17s\n",
+        "stderr": ""
+      },
+      "approval": {
+        "status": "approved",
+        "worktree": "/Volumes/BatArchive/personal code/cutaway/.local/worktrees/290981f3ab12",
+        "appliedToWorkingCopy": false
+      },
+      "afterRuns": [
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 84.78,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 84.78,
+          "maxMs": 84.78,
+          "claimCount": 1376
+        },
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 61.18,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 61.18,
+          "maxMs": 61.18,
+          "claimCount": 1376
+        },
+        {
+          "samples": [
+            {
+              "status": 200,
+              "durationMs": 59.72,
+              "claimCount": 1376,
+              "path": "/claims"
+            }
+          ],
+          "medianMs": 59.72,
+          "maxMs": 59.72,
+          "claimCount": 1376
+        }
+      ],
+      "afterMeasure": {
+        "queries": 3,
+        "rows": 1376,
+        "durationMs": 73.635
+      },
+      "afterSql": null,
+      "gazetteWorkingCopyUnchanged": {
+        "indexStillDeclared": true,
+        "nplus1Absent": true,
+        "liveIndexPresent": true
+      }
+    }
+  ]
+}

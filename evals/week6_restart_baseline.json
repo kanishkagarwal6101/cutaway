@@ -1,0 +1,377 @@
+{
+  "ran": true,
+  "note": "Restart is the only fix in this baseline. Agent fix rates were not measured.",
+  "faults": [
+    {
+      "fault": "empty_value",
+      "before": {
+        "samples": [
+          {
+            "status": 500,
+            "durationMs": 71.38,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "HTTP Error 500: Internal Server Error"
+          }
+        ],
+        "medianMs": 71.38,
+        "maxMs": 71.38,
+        "claimCount": 0
+      },
+      "afterRestart": {
+        "samples": [
+          {
+            "status": 500,
+            "durationMs": 56.21,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "HTTP Error 500: Internal Server Error"
+          }
+        ],
+        "medianMs": 56.21,
+        "maxMs": 56.21,
+        "claimCount": 0
+      },
+      "problemBefore": true,
+      "problemAfterRestart": true,
+      "restartCured": false,
+      "gazetteWorkingCopyUnchanged": true
+    },
+    {
+      "fault": "slow_external",
+      "before": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 1332.91,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          }
+        ],
+        "medianMs": 1332.91,
+        "maxMs": 1332.91,
+        "claimCount": 1376
+      },
+      "afterRestart": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 1324.35,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          }
+        ],
+        "medianMs": 1324.35,
+        "maxMs": 1324.35,
+        "claimCount": 1376
+      },
+      "problemBefore": true,
+      "problemAfterRestart": true,
+      "restartCured": false,
+      "gazetteWorkingCopyUnchanged": true
+    },
+    {
+      "fault": "pool",
+      "before": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 97.12,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 68.87,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 67.38,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 64.34,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 63.08,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 60.9,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 64.41,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 93.68,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 72.81,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 60.17,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 64.06,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 63.59,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 63.23,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 64.45,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 0,
+            "durationMs": 3001.63,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.22,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.26,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.05,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.94,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.08,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          }
+        ],
+        "medianMs": 68.87,
+        "maxMs": 3002.94,
+        "claimCount": 0
+      },
+      "afterRestart": {
+        "samples": [
+          {
+            "status": 200,
+            "durationMs": 106.01,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 65.21,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 65.69,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 63.63,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 66.53,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 69.53,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 69.72,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 92.88,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 80.07,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 78.77,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 74.04,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 75.39,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 72.38,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 200,
+            "durationMs": 69.44,
+            "claimCount": 1376,
+            "path": "/claims",
+            "error": null
+          },
+          {
+            "status": 0,
+            "durationMs": 3001.52,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.27,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3001.93,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.42,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.88,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          },
+          {
+            "status": 0,
+            "durationMs": 3002.51,
+            "claimCount": 0,
+            "path": "/claims",
+            "error": "timed out"
+          }
+        ],
+        "medianMs": 78.77,
+        "maxMs": 3002.88,
+        "claimCount": 0
+      },
+      "problemBefore": true,
+      "problemAfterRestart": true,
+      "restartCured": false,
+      "gazetteWorkingCopyUnchanged": true
+    }
+  ]
+}

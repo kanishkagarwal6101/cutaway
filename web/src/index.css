@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --paper: #07090c;
+  --panel: #0c1015;
+  --raised: #131920;
+  /* Matches what the WebGL canvas paints after tone mapping. */
+  --scene: #010203;
+  --ink: #e8edf4;
+  --muted: #9aa6b5;
+  --line: #222a35;
+  /* The same two colours the blocks use. */
+  --cyan: #8fe7ff;
+  --gold: #e0b15a;
+  --red: #f08a8a;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 470;
+  line-height: 1.45;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 590;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}

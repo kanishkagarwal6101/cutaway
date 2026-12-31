@@ -1,0 +1,48 @@
+# Secrets and local machine files
+.env
+.env.*
+!.env.example
+.DS_Store
+._*
+*.log
+
+# Planning notes
+spec.md
+
+# Local copies, worktrees, and scratch
+.local/
+.taste-skill/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+.vite/
+
+# Generated graphs and demo copies
+graph.json
+web/public/dependents.json
+web/public/demo-traces.json
+web/public/repo-source/
+
+# Written by the running backend. Replay and the demo build read this file.
+recordings/latest.json
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~

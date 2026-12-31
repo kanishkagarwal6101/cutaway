@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Cutaway</title>
+  <path fill="#c9f3ff" d="M16 2 28.5 9l-6.3 3.5L16 9l-6.2 3.5L3.5 9z"/>
+  <path fill="#8fe7ff" d="m3.5 10.8 6.3 3.5v7l6.2 3.5V30L3.5 23z"/>
+  <path fill="#4fa9c4" d="m28.5 10.8-6.3 3.5v7L16 24.8V30l12.5-7z"/>
+  <path fill="#f3cd84" d="m16 11.2 4.4 2.5-4.4 2.5-4.4-2.5z"/>
+  <path fill="#e0b15a" d="m11.6 13.7 4.4 2.5v5.1l-4.4-2.5z"/>
+  <path fill="#b98a3c" d="m20.4 13.7-4.4 2.5v5.1l4.4-2.5z"/>
+</svg>

@@ -1,0 +1,240 @@
+{
+  "ran": true,
+  "model": "openrouter/openai/gpt-4o-mini",
+  "questions": 25,
+  "passed": 23,
+  "accuracy": 0.92,
+  "unsupported_claims": 0,
+  "tokens": 78406,
+  "results": [
+    {
+      "id": "q01",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The Claim SQLAlchemy model is defined in the file `app/models.py`. The class definition starts at line 121 and ends at line 162.",
+      "error": null,
+      "tokens": 3823
+    },
+    {
+      "id": "q02",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The graph node ID of the FastAPI handler for GET /claims is **app/main.py::claims**.",
+      "error": null,
+      "tokens": 2979
+    },
+    {
+      "id": "q03",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The function that parses the `as_of` query parameter for claim reads is `parse_as_of_param`, located in the file `app/api_read.py`. The relevant function definition is as follows:\n\n```python\ndef parse_as_of_param(value: str | None) -> datetime:\n    if not value:\n        return resolve_as_of(None)\n    if len(value) == 10:\n        day = datetime.fromisoformat(value).replace(tzinfo=timezone.utc)\n        return day.replace(hour=23, minute=59, second=59, microsecond=999999)\n    parsed = datetime.fromisoformat(value)\n```\n\nThis function handles the parsing of the `as_of` parameter value.",
+      "error": null,
+      "tokens": 3186
+    },
+    {
+      "id": "q04",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The SQLAlchemy engine for Gazette is created in the file `app/db.py`. The relevant line of code is:\n\n```python\nengine = create_engine(settings.database_url, pool_pre_ping=True)\n```\n\nThis line initializes the engine using the database URL specified in the settings.",
+      "error": null,
+      "tokens": 3764
+    },
+    {
+      "id": "q05",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The table used by the Article model is named **\"articles\"**. This is defined in the model with the line `__tablename__ = \"articles\"`.",
+      "error": null,
+      "tokens": 3341
+    },
+    {
+      "id": "q06",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The function `list_claims` is contained in the module `app/api_read.py`.",
+      "error": null,
+      "tokens": 1024
+    },
+    {
+      "id": "q07",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The file `app/collectors/common.py` shares several components across collectors, including classes and functions that facilitate the handling of articles and their metadata. Here are the key elements:\n\n1. **Classes**:\n   - **ParsedArticle**: Represents an article with attributes such as `url`, `title`, `summary`, `body`, `published_at`, `content_hash`, and `raw` (a dictionary for additional data).\n     ```python\n     class ParsedArticle:\n         url: str\n         title: str\n         summary: str | None\n         body: str | None\n         published_at: datetime\n         content_hash: str\n         raw: dict\n     ```\n   - **StoreStats**: Keeps track of the statistics related to article storage, including counts for inserted, updated, and skipped articles.\n     ```python\n     class StoreStats:\n         inserted: int = 0\n         updated: int = 0\n         skipped: int = 0\n     ```\n\n2. **Functions**:\n   - **canonical_url**: Normalizes a given URL by stripping out query parameters and fragments.\n     ```python\n     def canonical_url(url: str) -> str:\n         parts = urlsplit(url)\n         return urlunsplit((parts.scheme, parts.netloc, parts.path, \"\", \"\"))\n     ```\n   - **classify_existing**: Determines the action to take (insert, update, or skip) based on the existing content hash of an article compared to a new one.\n     ```python\n     def classify_existing(existing_hash: str | None, new_hash: str) -> str:\n         if existing_hash is None:\n             return \"insert\"\n         if existing_hash == new_hash:\n             return \"skip\"\n         return \"update\"\n     ```\n   - **content_hash**: Generates a SHA-256 hash for the article content based on its title, summary, and body.\n     ```python\n     def content_hash(title: str, summary: str | None, body: str | None) -> str:\n         payload = \"\\n\".join([title, summary or \"\", body or \"\"])\n         return hashlib.sha256(payload.encode()).hexdigest()\n     ```\n   - **get_or_create_source**: Retrieves or creates a source entry in the database based on the provided name and domain.\n     ```python\n     def get_or_create_source(session: Session, *, name: str, domain: str, type: str) -> Source:\n         source = session.scalar(select(Source).where(Source.domain == domain))\n         if source is None:\n             source = Source(name=name, domain=domain, type=type)\n             session.add(source)\n             session.flush()\n         return source\n     ```\n   - **store_articles**: Handles the storage of articles in the database, utilizing the above functions to manage existing articles and update statistics.\n     ```python\n     def store_articles(\n         session: Session,\n         source_id: int,\n         articles: list[ParsedArticle],\n         *,\n         fetched_at: datetime | None = None,\n     ) -> StoreStats:\n         # Implementation details...\n     ```\n\nThese components provide a shared foundation for various collectors to process and store articles efficiently.",
+      "error": null,
+      "tokens": 5022
+    },
+    {
+      "id": "q08",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The declarative base for Gazette models is the `Base` class, which is defined in `app/db.py`. This class inherits from `DeclarativeBase`.",
+      "error": null,
+      "tokens": 3223
+    },
+    {
+      "id": "q09",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The node that handles the POST request to `/ask` is the function defined in `app/main.py` at the following location:\n\n- **Node ID**: `app/main.py::ask`\n- **Function Definition**: \n  ```python\n  @app.post(\"/ask\")\n  def ask(body: AskRequest) -> dict:\n  ```\n\nThis function processes the request and returns a cited briefing based on the input provided.",
+      "error": null,
+      "tokens": 2967
+    },
+    {
+      "id": "q10",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The `PlayerAlias` class is defined in the file `app/models.py`.",
+      "error": null,
+      "tokens": 1014
+    },
+    {
+      "id": "q11",
+      "passed": false,
+      "missing": [
+        "distance"
+      ],
+      "unsupported": [],
+      "answer": "One file that directly depends on `app/models.py` is `app/api_read.py`.",
+      "error": null,
+      "tokens": 3302
+    },
+    {
+      "id": "q12",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The following files depend on `app/collectors/common.py`:\n\n1. `app/collectors/guardian.py` (distance 1)\n2. `app/collectors/rss.py` (distance 1)\n3. `app/collectors/__main__.py` (distance 2)\n4. `tests/test_guardian_collector.py` (distance 2)\n5. `tests/test_rss_collector.py` (distance 2)",
+      "error": null,
+      "tokens": 2945
+    },
+    {
+      "id": "q13",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The RSS and Guardian collectors are located in the `app/collectors` folder. Specifically, the files are:\n\n- RSS collector: `app/collectors/rss.py`\n- Guardian collector: `app/collectors/guardian.py`",
+      "error": null,
+      "tokens": 3411
+    },
+    {
+      "id": "q14",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The source path for `app/main.py::player_page` is `app/main.py`.",
+      "error": null,
+      "tokens": 1030
+    },
+    {
+      "id": "q15",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The function that rebuilds the reliability leaderboard response is `leaderboard`, located in the file `app/api_read.py`. This function processes scores based on resolutions known as of a specified date and sorts them by the lower band. \n\nHere is the relevant node ID for the function:\n- `app/api_read.py::leaderboard`",
+      "error": null,
+      "tokens": 4110
+    },
+    {
+      "id": "q16",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "`SessionLocal` is defined in the file `app/db.py` at line 12. It is created using the `sessionmaker` function from SQLAlchemy, which is bound to the database engine created with the provided database URL.",
+      "error": null,
+      "tokens": 6099
+    },
+    {
+      "id": "q17",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The model that stores transfer windows is the `TransferWindow` class, defined in `app/models.py`. This class represents a registration window with attributes for the opening and closing times, as well as a source URL. Here are the relevant details:\n\n- **Class Name**: `TransferWindow`\n- **Table Name**: `transfer_windows`\n- **Attributes**:\n  - `id`: Primary key\n  - `name`: Unique name of the window\n  - `opens_at`: Opening time (datetime)\n  - `closes_at`: Closing time (datetime)\n  - `source_url`: Source URL for the window\n\nAdditionally, there is a related class called `TransferOutcome`, which represents completed moves and includes a reference to the transfer window through the `window` attribute. \n\nIf you need more information about the `TransferOutcome` class or its relationship with `TransferWindow`, let me know!",
+      "error": null,
+      "tokens": 3542
+    },
+    {
+      "id": "q18",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The column that makes the collection idempotent with the `url` in the `Article` class is `content_hash`. The class docstring states: \"One collected story. `url` and `content_hash` make collection idempotent.\" \n\nThe relevant lines from the `Article` class are:\n- `url: Mapped[str] = mapped_column(Text, nullable=False, unique=True)`\n- `content_hash: Mapped[str] = mapped_column(Text, nullable=False)` \n\nThis indicates that both `url` and `content_hash` are used to ensure that the collection of articles does not result in duplicates.",
+      "error": null,
+      "tokens": 3461
+    },
+    {
+      "id": "q19",
+      "passed": false,
+      "missing": [
+        "app/main.py"
+      ],
+      "unsupported": [],
+      "answer": "Stopped after the step limit. The evidence collected so far is incomplete.",
+      "error": null,
+      "tokens": 8344
+    },
+    {
+      "id": "q20",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The timing evidence for `app/main.py::claims` is missing, as there are no recent traces available.",
+      "error": null,
+      "tokens": 1056
+    },
+    {
+      "id": "q21",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The function `uncertainty_band` is located in the file `app/api_read.py`.",
+      "error": null,
+      "tokens": 1027
+    },
+    {
+      "id": "q22",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "No, `app/config.py` is not a dependent of `app/models.py`. The dependents of `app/models.py` do not include `app/config.py`.",
+      "error": null,
+      "tokens": 1711
+    },
+    {
+      "id": "q23",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The class that stores a source reliability row is `SourceReliability`, defined in the file `app/models.py`. This class represents a Beta(\u03b1, \u03b2) score for a source or journalist and includes fields such as `entity_type`, `entity_id`, `alpha`, `beta`, and `updated_at`. \n\nHere are the details of the `SourceReliability` class:\n\n- **Node ID**: `app/models.py::SourceReliability`\n- **Table Name**: `source_reliability`\n- **Key Fields**:\n  - `entity_type`: Type of the entity (source or journalist)\n  - `entity_id`: Identifier for the entity\n  - `alpha`: A score parameter, defaulting to 1\n  - `beta`: Another score parameter, also defaulting to 1\n  - `updated_at`: Timestamp for when the record was last updated\n\nIf you need more information or further details, feel free to ask!",
+      "error": null,
+      "tokens": 3888
+    },
+    {
+      "id": "q24",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The node for `resolve_as_of` is located at:\n\n- **Node ID**: `app/retrieval/as_of.py::resolve_as_of`\n- **File Path**: `app/retrieval/as_of.py`\n- **Line Range**: 9 to 21",
+      "error": null,
+      "tokens": 1135
+    },
+    {
+      "id": "q25",
+      "passed": true,
+      "missing": [],
+      "unsupported": [],
+      "answer": "The graph node that should light up for the claims handler in `main.py` is `app/main.py::claims`. This function is defined to handle GET requests at the endpoint `/claims` and is responsible for listing stored claims published by a specified date.",
+      "error": null,
+      "tokens": 3002
+    }
+  ]
+}

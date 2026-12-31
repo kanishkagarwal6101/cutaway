@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+
+WORKDIR /opt/build
+COPY gazette/pyproject.toml /opt/build/gazette/pyproject.toml
+COPY gazette/app /opt/build/gazette/app
+COPY tracer /opt/build/tracer
+RUN pip install --no-cache-dir /opt/build/gazette /opt/build/tracer pytest
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONPATH=/app
+ENTRYPOINT ["python"]

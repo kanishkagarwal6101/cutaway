@@ -1,0 +1,18 @@
+[project]
+name = "cutaway-tracer"
+version = "0.1.0"
+description = "OpenTelemetry decorator and span exporter for Cutaway"
+requires-python = ">=3.12"
+dependencies = [
+    "opentelemetry-api>=1.46",
+    "opentelemetry-sdk>=1.46",
+    "opentelemetry-instrumentation-fastapi>=0.67b2",
+    "opentelemetry-instrumentation-sqlalchemy>=0.67b2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["cutaway_tracer*"]
